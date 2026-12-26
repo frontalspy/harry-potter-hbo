@@ -6,12 +6,8 @@
   margin-bottom: 0.75rem;
 }
 .house-picker select {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: 0.85rem;
-  padding: 0.4rem 0.6rem;
-  border: 1px solid var(--rule);
-  border-radius: 8px;
-  background: var(--btn);
-  color: var(--text);
+  width: auto;
+  min-height: 2.25rem;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.9rem;
 }
