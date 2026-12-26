@@ -37,5 +37,11 @@ export const discoursePool: Pool = {
     "Filch wants to hang students by their ankles",
     "Why does nobody just ask an adult?",
     "Wizard money still makes no sense",
+    "Where did all the pointy hats go?",
+    "The new house crests look like clip art",
+    "Hagrid's coat looks fresh from the costume shop",
+    "Quidditch kit straight out of a video game",
+    "Untucked shirt hailed as peak realism",
+    "The Dursleys got a whole new wardrobe",
   ],
 };
