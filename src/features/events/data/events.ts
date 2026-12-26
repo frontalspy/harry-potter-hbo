@@ -21,7 +21,7 @@ export const EVENTS: Record<EventKey, EventInfo> = {
     short: "Whole season",
     when: "8 episodes · Dec 2026 to Feb 2027",
     freeLabel: "FREE",
-    freeSub: "The owl found you.",
+    freeSub: "Still not worth it.",
     pool: seasonPool,
   },
   premiere: {
@@ -30,7 +30,7 @@ export const EVENTS: Record<EventKey, EventInfo> = {
     short: "Premiere",
     when: "25 Dec 2026 · rewatch card",
     freeLabel: "FREE",
-    freeSub: "You've got mail.",
+    freeSub: "Return to sender.",
     pool: premierePool,
   },
   generic: {
@@ -39,7 +39,7 @@ export const EVENTS: Record<EventKey, EventInfo> = {
     short: "Any episode",
     when: "Sundays from 3 Jan (US)",
     freeLabel: "FREE",
-    freeSub: "Candles are lit.",
+    freeSub: "Lower your hopes.",
     pool: { predictions: [], memes: [] },
   },
   finale: {
@@ -48,7 +48,7 @@ export const EVENTS: Record<EventKey, EventInfo> = {
     short: "Finale",
     when: "Episode 8 · Feb 2027",
     freeLabel: "FREE",
-    freeSub: "Ten points to you.",
+    freeSub: "You survived it.",
     pool: finalePool,
   },
   discourse: {
@@ -57,7 +57,7 @@ export const EVENTS: Record<EventKey, EventInfo> = {
     short: "Discourse",
     when: "While scrolling",
     freeLabel: "FREE",
-    freeSub: "Someone is mad online.",
+    freeSub: "It's probably you.",
     pool: discoursePool,
   },
 };

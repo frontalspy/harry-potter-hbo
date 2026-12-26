@@ -55,7 +55,7 @@ describe("pools", () => {
   it("de-duplicates case-insensitively and keeps generic out of the event's own list twice", () => {
     const pools = poolsFor(
       "season",
-      [{ text: "AN OWL DELIVERS SOMETHING", kind: "prediction" }],
+      [{ text: "OWL DELIVERY USED AS FILLER", kind: "prediction" }],
       true
     );
     const all = [...pools.predictions, ...pools.memes].map((e) =>
