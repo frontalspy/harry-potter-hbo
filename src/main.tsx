@@ -6,8 +6,6 @@ import { BingoProvider } from "./features/card";
 import "@fontsource/cinzel/600.css";
 import "@fontsource/cinzel/700.css";
 import "@fontsource/cinzel/900.css";
-import "@fontsource/cinzel-decorative/700.css";
-import "@fontsource/cinzel-decorative/900.css";
 import "@fontsource/almendra/400.css";
 import "@fontsource/almendra/700.css";
 import "./styles.css";

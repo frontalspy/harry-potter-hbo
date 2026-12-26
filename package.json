@@ -16,7 +16,6 @@
   "dependencies": {
     "@fontsource/almendra": "^6.0.0",
     "@fontsource/cinzel": "^6.0.0",
-    "@fontsource/cinzel-decorative": "^6.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

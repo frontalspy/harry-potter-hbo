@@ -1,3 +1,10 @@
+@font-face {
+  font-family: "Harry Potter";
+  src: url("./assets/fonts/HarryPotter-ov4z.ttf") format("truetype");
+  /* One weight only; claiming the range stops the browser faking bold. */
+  font-weight: 100 900;
+  font-display: swap;
+}
 /*
   Enchanted night: indigo sky with faint stars, candle gold, violet spell
   light and a parchment ballot sealed in wine red.
@@ -20,7 +27,7 @@
   --daub: #7d1f3f;
   --danger: #ff8f86;
   --display: "Cinzel", Georgia, serif;
-  --fancy: "Cinzel Decorative", "Cinzel", Georgia, serif;
+  --fancy: "Harry Potter", "Cinzel", Georgia, serif;
   --body: "Almendra", Georgia, serif;
   --mono: "Cinzel", Georgia, serif;
   --pop: 0 4px 14px rgb(0 0 0 / 0.45);
@@ -103,9 +110,8 @@ body {
 h1,
 h2,
 h3 {
-  font-family: var(--display);
+  font-family: var(--fancy);
   font-weight: 900;
-  text-transform: uppercase;
   line-height: 0.95;
   margin: 0;
 }
@@ -277,9 +283,8 @@ details.pool {
 details.pool summary {
   cursor: pointer;
   padding: 1rem;
-  font-family: var(--display);
+  font-family: var(--fancy);
   font-weight: 900;
-  text-transform: uppercase;
 }
 .pool-body {
   padding: 0 1rem 1rem;

@@ -24,9 +24,7 @@
 }
 .channel-name {
   display: block;
-  font: 800 1.3rem / 1 var(--display);
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
+  font: 800 1.3rem / 1 var(--fancy);
 }
 .channel-when {
   display: block;

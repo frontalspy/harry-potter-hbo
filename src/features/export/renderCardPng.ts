@@ -18,6 +18,7 @@ export interface RenderInput {
 }
 
 const DISPLAY = "'Cinzel'";
+const TITLE = "'Harry Potter'";
 const BODY = "'Almendra'";
 const MONO = "'Cinzel'";
 
@@ -52,6 +53,7 @@ export function wrapText(
 function loadFonts(): Promise<unknown> {
   return Promise.all([
     document.fonts.load(`900 40px ${DISPLAY}`),
+    document.fonts.load(`400 40px ${TITLE}`),
     document.fonts.load(`600 20px ${BODY}`),
     document.fonts.load(`700 20px ${BODY}`),
     document.fonts.load(`600 16px ${MONO}`),
@@ -238,8 +240,8 @@ export async function renderCard(
   ctx.font = `600 22px ${MONO}`;
   ctx.fillText("OWL POST BINGO", WIDTH / 2, 56);
   ctx.fillStyle = theme.paper;
-  ctx.font = `900 64px ${DISPLAY}`;
-  ctx.fillText(input.eventName.toUpperCase(), WIDTH / 2, 120);
+  ctx.font = `400 64px ${TITLE}`;
+  ctx.fillText(input.eventName, WIDTH / 2, 120);
 
   const ballotW = WIDTH - MARGIN * 2;
   ctx.fillStyle = "#000";
@@ -251,7 +253,7 @@ export async function renderCard(
   const gy = ballotY + BALLOT_PAD + LETTERS_H;
   ctx.fillStyle = theme.paperInk;
   ctx.textBaseline = "middle";
-  ctx.font = `900 80px ${DISPLAY}`;
+  ctx.font = `400 80px ${TITLE}`;
   [..."BINGO"].forEach((letter, i) => {
     ctx.fillText(
       letter,
