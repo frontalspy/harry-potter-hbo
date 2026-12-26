@@ -9,8 +9,8 @@
   --btn: #342a6b;
   --btn-hover: #463a8a;
   --text: #f7efd9;
-  --text-dim: #d6d0ee;
-  --text-faint: #aca4d4;
+  --text-dim: #e4dccd;
+  --text-faint: #cbc1ae;
   --accent: #f0c560;
   --accent-ink: #1f1433;
   --accent-2: #b79cff;
@@ -21,10 +21,55 @@
   --danger: #ff8f86;
   --display: "Cinzel", Georgia, serif;
   --fancy: "Cinzel Decorative", "Cinzel", Georgia, serif;
-  --body: "EB Garamond", Georgia, serif;
+  --body: "Almendra", Georgia, serif;
   --mono: "Cinzel", Georgia, serif;
   --pop: 0 4px 14px rgb(0 0 0 / 0.45);
-  --glow: 0 0 18px rgb(240 197 96 / 0.45);
+  --glow: 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+:root,
+:root[data-house="gryffindor"] {
+  --stage: #1f0a0d;
+  --stage-2: #33121a;
+  --rule: #7a2f3a;
+  --btn: #5c1d28;
+  --btn-hover: #762836;
+  --accent: #f0c560;
+  --accent-2: #ff9c8a;
+  --sky: #4d1420;
+  --daub: #8c1c2c;
+}
+:root[data-house="slytherin"] {
+  --stage: #06170f;
+  --stage-2: #0d281b;
+  --rule: #2f6b4c;
+  --btn: #17452f;
+  --btn-hover: #1f5a3e;
+  --accent: #cfd8d3;
+  --accent-2: #6fdca0;
+  --sky: #12432c;
+  --daub: #14633f;
+}
+:root[data-house="ravenclaw"] {
+  --stage: #0a1028;
+  --stage-2: #141d42;
+  --rule: #3b4f94;
+  --btn: #24346f;
+  --btn-hover: #2f448c;
+  --accent: #dba46c;
+  --accent-2: #8fc4ff;
+  --sky: #1d2b66;
+  --daub: #22409a;
+}
+:root[data-house="hufflepuff"] {
+  --stage: #15120a;
+  --stage-2: #252012;
+  --rule: #6e5f27;
+  --btn: #453b17;
+  --btn-hover: #5a4d1e;
+  --accent: #ffd23f;
+  --accent-2: #e8b96a;
+  --sky: #3d3310;
+  --daub: #8a6200;
 }
 
 * {
@@ -43,12 +88,16 @@ body {
   background:
     radial-gradient(1px 1px at 20px 30px, #fff 50%, transparent 51%) 0 0 / 190px
     230px,
-    radial-gradient(1.5px 1.5px at 90px 110px, #f0c560 50%, transparent 51%) 0 0
-    / 270px 310px,
-    radial-gradient(1px 1px at 140px 60px, #b79cff 50%, transparent 51%) 0 0 /
-    170px 170px,
-    radial-gradient(ellipse at 50% -10%, #2c2363, var(--stage) 60%) 0 0 / 100%
-    100% fixed;
+    radial-gradient(
+      1.5px 1.5px at 90px 110px,
+      var(--accent) 50%,
+      transparent 51%
+    )
+    0 0 / 270px 310px,
+    radial-gradient(1px 1px at 140px 60px, var(--accent-2) 50%, transparent 51%)
+    0 0 / 170px 170px,
+    radial-gradient(ellipse at 50% -10%, var(--sky), var(--stage) 60%) 0 0 /
+    100% 100% fixed;
   padding-bottom: env(safe-area-inset-bottom, 0);
 }
 h1,
@@ -118,8 +167,12 @@ p {
   color: var(--stage);
 }
 .btn.primary {
-  background: linear-gradient(180deg, #ffe09a, var(--accent));
-  border-color: #fff0c2;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent), white 40%),
+    var(--accent)
+  );
+  border-color: color-mix(in srgb, var(--accent), white 65%);
   color: var(--accent-ink);
   font-weight: 900;
   font-size: 1.2rem;

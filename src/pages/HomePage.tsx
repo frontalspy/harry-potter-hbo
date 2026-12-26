@@ -1,5 +1,6 @@
 import { SiteHeader } from "../components/SiteHeader";
 import { CardEventPicker, CardSection } from "../features/card";
+import { HousePicker } from "../features/house";
 import { CustomSquaresPanel, PoolBrowser } from "../features/pool";
 import { SharePanel } from "../features/share";
 import "./home.css";
@@ -9,6 +10,7 @@ export function HomePage(): React.JSX.Element {
     <div className="wrap">
       <SiteHeader>
         <div className="masthead-side">
+          <HousePicker />
           <CardEventPicker />
         </div>
       </SiteHeader>

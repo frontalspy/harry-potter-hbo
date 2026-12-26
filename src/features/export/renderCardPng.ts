@@ -18,7 +18,7 @@ export interface RenderInput {
 }
 
 const DISPLAY = "'Cinzel'";
-const BODY = "'EB Garamond'";
+const BODY = "'Almendra'";
 const MONO = "'Cinzel'";
 
 const WIDTH = 1080;

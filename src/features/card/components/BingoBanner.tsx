@@ -6,7 +6,7 @@ interface BingoBannerProps {
   confettiOrigin: () => DOMRect | null;
 }
 
-const CONFETTI = ["#f0c560", "#fff3cf", "#b79cff", "#8fd3ff"];
+const CONFETTI = ["var(--accent)", "var(--text)", "var(--accent-2)", "#fff"];
 
 export function BingoBanner({
   confettiOrigin,

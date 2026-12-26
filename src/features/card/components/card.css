@@ -118,16 +118,26 @@
   margin-top: -0.5rem;
   border: 0;
   border-radius: 50%;
-  background: radial-gradient(circle, #fff 20%, var(--accent) 60%, #b98a2e);
-  box-shadow: 0 0 14px 4px rgb(240 197 96 / 0.6);
+  background: radial-gradient(
+    circle,
+    #fff 20%,
+    var(--accent) 60%,
+    color-mix(in srgb, var(--accent), black 25%)
+  );
+  box-shadow: 0 0 14px 4px color-mix(in srgb, var(--accent) 60%, transparent);
 }
 .meter input[type="range"]::-moz-range-thumb {
   width: 1.5rem;
   height: 1.5rem;
   border: 0;
   border-radius: 50%;
-  background: radial-gradient(circle, #fff 20%, var(--accent) 60%, #b98a2e);
-  box-shadow: 0 0 14px 4px rgb(240 197 96 / 0.6);
+  background: radial-gradient(
+    circle,
+    #fff 20%,
+    var(--accent) 60%,
+    color-mix(in srgb, var(--accent), black 25%)
+  );
+  box-shadow: 0 0 14px 4px color-mix(in srgb, var(--accent) 60%, transparent);
 }
 
 .edit-hint {
