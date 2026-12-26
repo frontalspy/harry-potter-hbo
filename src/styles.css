@@ -112,7 +112,8 @@ h2,
 h3 {
   font-family: var(--fancy);
   font-weight: 900;
-  line-height: 0.95;
+  /* The title font sits high in its line box; below 1.5 its capitals spill upward. */
+  line-height: 1.5;
   margin: 0;
 }
 p {

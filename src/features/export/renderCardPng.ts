@@ -252,13 +252,14 @@ export async function renderCard(
   const gx = MARGIN + BALLOT_PAD;
   const gy = ballotY + BALLOT_PAD + LETTERS_H;
   ctx.fillStyle = theme.paperInk;
-  ctx.textBaseline = "middle";
+  // The title font spans 0.8em above to 0.2em below the baseline, so "middle" misses it.
+  ctx.textBaseline = "alphabetic";
   ctx.font = `400 80px ${TITLE}`;
   [..."BINGO"].forEach((letter, i) => {
     ctx.fillText(
       letter,
       gx + cell * i + cell / 2,
-      ballotY + BALLOT_PAD + LETTERS_H / 2
+      ballotY + BALLOT_PAD + LETTERS_H / 2 + 80 * 0.3
     );
   });
 

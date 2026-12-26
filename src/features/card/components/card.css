@@ -167,13 +167,13 @@
   border-bottom: 2px dashed var(--paper-ink);
 }
 .ballot-event {
-  font: 900 1.5rem / 1 var(--fancy);
+  font: 900 1.5rem / 1.5 var(--fancy);
 }
 .letters {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   text-align: center;
-  font: 900 clamp(2rem, 8vw, 3.4rem) / 1 var(--fancy);
+  font: 900 clamp(2rem, 8vw, 3.4rem) / 1.5 var(--fancy);
   padding: 0.3rem 0 0.2rem;
 }
 .letters span:nth-child(odd) {
@@ -356,7 +356,7 @@
   justify-items: start;
 }
 .bingo-title {
-  font: 900 clamp(2.8rem, 12vw, 5rem) / 1 var(--fancy);
+  font: 900 clamp(2.8rem, 12vw, 5rem) / 1.5 var(--fancy);
   text-shadow: 0 0 16px #fff;
 }
 .bingo-banner .btn {
