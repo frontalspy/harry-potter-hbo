@@ -1,14 +1,16 @@
-import { type ReactNode, useRef, useState } from "react";
+import { Fragment, type ReactNode, useRef, useState } from "react";
+import { useIsMobile } from "../../../hooks/useIsMobile";
 import { EditorDialog } from "../../editor";
 import { EVENTS } from "../../events";
 import { useBingo } from "../BingoContext";
 import { BingoBanner } from "./BingoBanner";
 import { CardControls } from "./CardControls";
+import { CardEventPicker } from "./CardEventPicker";
 import { CardGrid } from "./CardGrid";
 import "./card.css";
 
 interface CardSectionProps {
-  /** Rendered between the controls and the ballot. */
+  /** Rendered after the controls. */
   children?: ReactNode;
 }
 
@@ -17,10 +19,18 @@ export function CardSection({ children }: CardSectionProps): React.JSX.Element {
   const [editorIndex, setEditorIndex] = useState<number | null>(null);
   const frameRef = useRef<HTMLDivElement>(null);
 
-  return (
-    <section aria-label="Your bingo card">
+  const isMobile = useIsMobile();
+
+  // Keyed so crossing the breakpoint moves these without remounting them.
+  const options = (
+    <div className="card-options" key="options">
+      {isMobile ? <CardEventPicker /> : null}
       <CardControls />
       {children}
+    </div>
+  );
+  const card = (
+    <Fragment key="card">
       {editing ? (
         <p className="edit-hint mono-label">
           Edit mode: tap a square to rewrite it, swap it or stick an image on
@@ -42,6 +52,12 @@ export function CardSection({ children }: CardSectionProps): React.JSX.Element {
       <BingoBanner
         confettiOrigin={() => frameRef.current?.getBoundingClientRect() ?? null}
       />
+    </Fragment>
+  );
+
+  return (
+    <section aria-label="Your bingo card">
+      {isMobile ? [card, options] : [options, card]}
       <EditorDialog
         squareIndex={editorIndex}
         onClose={() => setEditorIndex(null)}

@@ -49,4 +49,20 @@ describe("App", () => {
     ].find((c) => c.textContent === text);
     expect(again?.getAttribute("data-marked")).toBe("true");
   });
+
+  it("puts the card ahead of the options on narrow screens", () => {
+    vi.stubGlobal("matchMedia", () => ({
+      matches: true,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }));
+    setup();
+    const house = screen.getByRole("combobox", { name: "Your house" });
+    const card = screen.getByRole("group", { name: "Bingo card" });
+    const event = document.querySelector(".channel-picker") as Element;
+    const follows = Node.DOCUMENT_POSITION_FOLLOWING;
+    expect(house.compareDocumentPosition(card) & follows).toBeTruthy();
+    expect(card.compareDocumentPosition(event) & follows).toBeTruthy();
+    vi.unstubAllGlobals();
+  });
 });

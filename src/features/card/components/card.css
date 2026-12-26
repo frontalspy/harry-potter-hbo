@@ -23,6 +23,10 @@
     grid-template-columns: 1fr;
   }
 }
+/* Mobile order puts the options under the card. */
+.ballot ~ .card-options {
+  margin-top: 1.5rem;
+}
 .btn.start {
   width: 100%;
 }

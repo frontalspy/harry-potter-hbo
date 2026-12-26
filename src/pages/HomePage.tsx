@@ -3,15 +3,18 @@ import { CardEventPicker, CardSection } from "../features/card";
 import { HousePicker } from "../features/house";
 import { CustomSquaresPanel, PoolBrowser } from "../features/pool";
 import { SharePanel } from "../features/share";
+import { useIsMobile } from "../hooks/useIsMobile";
 import "./home.css";
 
 export function HomePage(): React.JSX.Element {
+  const isMobile = useIsMobile();
+
   return (
     <div className="wrap">
       <SiteHeader>
         <div className="masthead-side">
           <HousePicker />
-          <CardEventPicker />
+          {isMobile ? null : <CardEventPicker />}
         </div>
       </SiteHeader>
       <main>
