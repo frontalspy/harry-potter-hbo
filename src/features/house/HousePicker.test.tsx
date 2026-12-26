@@ -10,14 +10,13 @@ describe("HousePicker", () => {
     const { unmount } = render(<HousePicker />);
     expect(document.documentElement.dataset.house).toBe("gryffindor");
 
-    fireEvent.click(screen.getByRole("radio", { name: "slytherin" }));
+    fireEvent.change(screen.getByRole("combobox", { name: "Your house" }), {
+      target: { value: "slytherin" },
+    });
     expect(document.documentElement.dataset.house).toBe("slytherin");
     unmount();
 
     render(<HousePicker />);
-    expect(screen.getByRole("radio", { name: "slytherin" })).toHaveProperty(
-      "checked",
-      true
-    );
+    expect(screen.getByRole("combobox")).toHaveProperty("value", "slytherin");
   });
 });

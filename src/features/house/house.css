@@ -1,32 +1,17 @@
 .house-picker {
-  border: 0;
-  margin: 0 0 0.75rem;
-  padding: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
 }
-.house-picker legend {
-  margin-bottom: 0.4rem;
-}
-.house-picker label {
-  cursor: pointer;
-  text-align: center;
-  text-transform: capitalize;
+.house-picker select {
   font-family: var(--display);
   font-weight: 700;
   font-size: 0.85rem;
-  padding: 0.6rem 0.4rem;
+  padding: 0.4rem 0.6rem;
   border: 1px solid var(--rule);
   border-radius: 8px;
   background: var(--btn);
-}
-.house-picker label:has(:checked) {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
-}
-.house-picker label:has(:focus-visible) {
-  outline: 3px solid var(--accent-2);
-  outline-offset: 2px;
+  color: var(--text);
 }

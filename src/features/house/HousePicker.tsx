@@ -27,20 +27,20 @@ export function HousePicker(): React.JSX.Element {
   }, [house]);
 
   return (
-    <fieldset className="house-picker">
-      <legend className="mono-label">Your house</legend>
-      {HOUSES.map((h) => (
-        <label key={h}>
-          <input
-            type="radio"
-            name="house"
-            className="sr-only"
-            checked={h === house}
-            onChange={() => setHouse(h)}
-          />
-          {h}
-        </label>
-      ))}
-    </fieldset>
+    <label className="house-picker">
+      <span className="mono-label">Your house</span>
+      <select
+        value={house}
+        onChange={(e) =>
+          setHouse(HOUSES.find((h) => h === e.target.value) ?? house)
+        }
+      >
+        {HOUSES.map((h) => (
+          <option key={h} value={h}>
+            {h.charAt(0).toUpperCase() + h.slice(1)}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }
