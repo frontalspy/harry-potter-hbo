@@ -10,7 +10,7 @@ import { CardGrid } from "./CardGrid";
 import "./card.css";
 
 interface CardSectionProps {
-  /** Rendered after the controls. */
+  /** Rendered last, below the card. */
   children?: ReactNode;
 }
 
@@ -26,7 +26,6 @@ export function CardSection({ children }: CardSectionProps): React.JSX.Element {
     <div className="card-options" key="options">
       {isMobile ? <CardEventPicker /> : null}
       <CardControls />
-      {children}
     </div>
   );
   const card = (
@@ -58,6 +57,7 @@ export function CardSection({ children }: CardSectionProps): React.JSX.Element {
   return (
     <section aria-label="Your bingo card">
       {isMobile ? [card, options] : [options, card]}
+      {children}
       <EditorDialog
         squareIndex={editorIndex}
         onClose={() => setEditorIndex(null)}
