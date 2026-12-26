@@ -43,5 +43,8 @@ export const discoursePool: Pool = {
     "Quidditch kit straight out of a video game",
     "Untucked shirt hailed as peak realism",
     "The Dursleys got a whole new wardrobe",
+    "Ravenclaw's eagle: “fire-breathing chicken”",
+    "House crests look like tech app icons",
+    "Fan redesigns the house crests, but better",
   ],
 };
