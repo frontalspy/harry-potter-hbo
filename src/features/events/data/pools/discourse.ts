@@ -45,5 +45,13 @@ export const discoursePool: Pool = {
     "AI fan video mistaken for a real clip",
     "Replies locked after a casting take",
     "“The books said” with a page screenshot",
+    "“HBO spent $100M to remake a film I own”",
+    "“James Potter: hero, father, absolute scumbag”",
+    "“Harry should've been named literally anything else”",
+    "A grown adult has a meltdown over eye colour",
+    "“This wig was a hate crime against me personally”",
+    "“Eight hours and they still cut Peeves”",
+    "Self-appointed lore expert gets the lore wrong",
+    "“My childhood is dead” (they are 41)",
   ],
 };
