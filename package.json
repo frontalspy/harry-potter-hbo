@@ -14,9 +14,9 @@
     "check": "biome check ./src"
   },
   "dependencies": {
-    "@fontsource/barlow-semi-condensed": "^5.3.1",
-    "@fontsource/big-shoulders-display": "^5.3.1",
-    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/cinzel": "^6.0.0",
+    "@fontsource/cinzel-decorative": "^6.0.0",
+    "@fontsource/eb-garamond": "^6.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

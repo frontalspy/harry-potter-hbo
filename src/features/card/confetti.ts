@@ -1,11 +1,13 @@
-/** Square "pixel" confetti, so it matches the rest of the hard-edged design. */
+/** A burst of glowing sparks, like a spell going off. */
 export function confettiBurst(origin: DOMRect, colors: string[]): void {
   navigator.vibrate?.([25, 50, 25, 50, 60]);
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   for (let i = 0; i < 70; i++) {
     const bit = document.createElement("div");
     bit.className = "confetto";
-    bit.style.background = colors[i % colors.length] ?? "#fff";
+    bit.textContent = i % 3 ? "✦" : "✧";
+    bit.style.color = colors[i % colors.length] ?? "#fff";
+    bit.style.fontSize = `${10 + Math.random() * 18}px`;
     bit.style.left = `${origin.left + origin.width / 2}px`;
     bit.style.top = `${origin.top + 30}px`;
     document.body.appendChild(bit);

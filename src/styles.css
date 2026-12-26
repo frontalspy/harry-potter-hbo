@@ -1,28 +1,30 @@
 /*
-  Night-post palette: deep lake green, candle gold, a parchment ballot with
-  sealing-wax red stamp ink. Flat colour, no patterns.
+  Enchanted night: indigo sky with faint stars, candle gold, violet spell
+  light and a parchment ballot sealed in wine red.
 */
 :root {
-  --stage: #0e1f1c;
-  --stage-2: #16302b;
-  --rule: #2f5a50;
-  --btn: #2c5449;
-  --btn-hover: #376a5c;
-  --text: #f6ecd2;
-  --text-dim: #d3ddc9;
-  --text-faint: #a3bcab;
-  --accent: #e8b64c;
-  --accent-ink: #1c1405;
-  --accent-2: #d97b4a;
-  --paper: #f3e6c4;
-  --paper-2: #e6d3a3;
-  --paper-ink: #251a0c;
-  --daub: #9c2b1f;
-  --danger: #ff8a75;
-  --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
-  --body: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, monospace;
-  --pop: 4px 4px 0 #050d0b;
+  --stage: #0d0b26;
+  --stage-2: #19153d;
+  --rule: #463c7c;
+  --btn: #342a6b;
+  --btn-hover: #463a8a;
+  --text: #f7efd9;
+  --text-dim: #d6d0ee;
+  --text-faint: #aca4d4;
+  --accent: #f0c560;
+  --accent-ink: #1f1433;
+  --accent-2: #b79cff;
+  --paper: #f4e7c5;
+  --paper-2: #e8d3a0;
+  --paper-ink: #2a1a10;
+  --daub: #7d1f3f;
+  --danger: #ff8f86;
+  --display: "Cinzel", Georgia, serif;
+  --fancy: "Cinzel Decorative", "Cinzel", Georgia, serif;
+  --body: "EB Garamond", Georgia, serif;
+  --mono: "Cinzel", Georgia, serif;
+  --pop: 0 4px 14px rgb(0 0 0 / 0.45);
+  --glow: 0 0 18px rgb(240 197 96 / 0.45);
 }
 
 * {
@@ -38,7 +40,15 @@ body {
   font-weight: 500;
   font-size: 1.0625rem;
   line-height: 1.4;
-  background: var(--stage);
+  background:
+    radial-gradient(1px 1px at 20px 30px, #fff 50%, transparent 51%) 0 0 / 190px
+    230px,
+    radial-gradient(1.5px 1.5px at 90px 110px, #f0c560 50%, transparent 51%) 0 0
+    / 270px 310px,
+    radial-gradient(1px 1px at 140px 60px, #b79cff 50%, transparent 51%) 0 0 /
+    170px 170px,
+    radial-gradient(ellipse at 50% -10%, #2c2363, var(--stage) 60%) 0 0 / 100%
+    100% fixed;
   padding-bottom: env(safe-area-inset-bottom, 0);
 }
 h1,
@@ -83,36 +93,38 @@ p {
 /* ---------- buttons ---------- */
 .btn {
   font: 700 1rem / 1 var(--display);
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: var(--text);
   background: var(--btn);
-  border: 0;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
   padding: 0.8rem 1rem;
   min-height: 2.75rem;
   cursor: pointer;
   box-shadow: var(--pop);
   transition:
     transform 80ms,
-    box-shadow 80ms;
+    box-shadow 160ms;
 }
 .btn:hover {
   background: var(--btn-hover);
+  box-shadow: var(--glow);
 }
 .btn:active {
-  transform: translate(4px, 4px);
-  box-shadow: 0 0 0 #050d0b;
+  transform: translateY(2px);
 }
 .btn[aria-pressed="true"] {
   background: var(--text);
   color: var(--stage);
 }
 .btn.primary {
-  background: var(--accent);
+  background: linear-gradient(180deg, #ffe09a, var(--accent));
+  border-color: #fff0c2;
   color: var(--accent-ink);
-  font-size: 1.25rem;
+  font-weight: 900;
+  font-size: 1.2rem;
   padding: 1rem 1.25rem;
+  box-shadow: var(--glow);
 }
 .btn.primary:hover {
   filter: brightness(1.08);
@@ -133,6 +145,7 @@ p {
 /* ---------- panels and fields ---------- */
 .panel {
   background: var(--stage-2);
+  border-radius: 14px;
   border: 2px solid var(--rule);
   padding: 1rem 1rem 1.1rem;
 }
@@ -173,7 +186,7 @@ textarea {
   color: var(--text);
   background: var(--stage);
   border: 2px solid var(--rule);
-  border-radius: 0;
+  border-radius: 8px;
   padding: 0.6rem 0.7rem;
   min-height: 2.75rem;
   width: 100%;
@@ -205,7 +218,8 @@ input[type="checkbox"] {
 }
 details.pool {
   background: var(--stage-2);
-  border: 2px solid var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
 }
 details.pool summary {
   cursor: pointer;
@@ -223,7 +237,7 @@ dialog.sheet {
   background: var(--stage-2);
   color: var(--text);
   border: 3px solid var(--text);
-  box-shadow: 8px 8px 0 #050d0b;
+  box-shadow: 8px 8px 0 #05040f;
   padding: 1.25rem;
   width: min(520px, calc(100% - 24px));
 }
@@ -258,7 +272,7 @@ dialog.sheet label {
   transition: transform 160ms;
   background: var(--accent);
   color: var(--accent-ink);
-  border: 2px solid #050d0b;
+  border: 2px solid #05040f;
   box-shadow: var(--pop);
   font: 700 0.95rem / 1.2 var(--mono);
   padding: 0.7rem 1rem;

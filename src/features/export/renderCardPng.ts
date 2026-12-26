@@ -17,9 +17,9 @@ export interface RenderInput {
   lineCount: number;
 }
 
-const DISPLAY = "'Big Shoulders Display'";
-const BODY = "'Barlow Semi Condensed'";
-const MONO = "'IBM Plex Mono'";
+const DISPLAY = "'Cinzel'";
+const BODY = "'EB Garamond'";
+const MONO = "'Cinzel'";
 
 const WIDTH = 1080;
 const MARGIN = 48;
@@ -54,7 +54,7 @@ function loadFonts(): Promise<unknown> {
     document.fonts.load(`900 40px ${DISPLAY}`),
     document.fonts.load(`600 20px ${BODY}`),
     document.fonts.load(`700 20px ${BODY}`),
-    document.fonts.load(`500 16px ${MONO}`),
+    document.fonts.load(`600 16px ${MONO}`),
   ]);
 }
 
@@ -136,10 +136,13 @@ function drawStamp(
   color: string
 ): void {
   ctx.strokeStyle = color;
-  ctx.lineWidth = 9;
+  ctx.lineWidth = 4;
   ctx.globalAlpha = 0.85;
   ctx.beginPath();
   ctx.arc(cx, cy, cell * 0.38, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(cx, cy, cell * 0.38 - 8, 0, Math.PI * 2);
   ctx.stroke();
   ctx.globalAlpha = 1;
 }
@@ -232,7 +235,7 @@ export async function renderCard(
   ctx.textAlign = "center";
   ctx.textBaseline = "alphabetic";
   ctx.fillStyle = theme.accent;
-  ctx.font = `500 22px ${MONO}`;
+  ctx.font = `600 22px ${MONO}`;
   ctx.fillText("OWL POST BINGO", WIDTH / 2, 56);
   ctx.fillStyle = theme.paper;
   ctx.font = `900 64px ${DISPLAY}`;
@@ -276,7 +279,7 @@ export async function renderCard(
   ctx.fillStyle = theme.paper;
   ctx.textAlign = "center";
   ctx.textBaseline = "alphabetic";
-  ctx.font = `500 24px ${MONO}`;
+  ctx.font = `600 24px ${MONO}`;
   ctx.fillText(
     `Marked ${markedCount}/25 · Lines ${input.lineCount}${bingo}`,
     WIDTH / 2,

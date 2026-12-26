@@ -54,7 +54,7 @@
   list-style: none;
   background: var(--stage-2);
   border: 2px solid var(--text);
-  box-shadow: 6px 6px 0 #050d0b;
+  box-shadow: 6px 6px 0 #05040f;
 }
 .channel-list li {
   display: grid;

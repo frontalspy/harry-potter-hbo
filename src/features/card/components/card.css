@@ -79,7 +79,7 @@
 .meter .note-small {
   margin-top: 0.3rem;
 }
-/* HP-bar slider: segmented fill, blocky thumb. */
+/* Wand-light slider: a beam of spell light with a glowing orb thumb. */
 .meter input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
@@ -90,42 +90,44 @@
   margin: 0.25rem 0 0;
 }
 .meter input[type="range"]::-webkit-slider-runnable-track {
-  height: 1.1rem;
-  border: 2px solid var(--text);
-  background:
-    repeating-linear-gradient(
-      90deg,
-      transparent 0 calc(5% - 2px),
-      var(--stage-2) calc(5% - 2px) 5%
-    ),
-    linear-gradient(90deg, var(--accent) var(--fill), var(--stage) var(--fill));
+  height: 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: linear-gradient(
+    90deg,
+    var(--accent-2),
+    var(--accent) var(--fill),
+    var(--stage) var(--fill)
+  );
 }
 .meter input[type="range"]::-moz-range-track {
-  height: 1.1rem;
-  border: 2px solid var(--text);
-  background:
-    repeating-linear-gradient(
-      90deg,
-      transparent 0 calc(5% - 2px),
-      var(--stage-2) calc(5% - 2px) 5%
-    ),
-    linear-gradient(90deg, var(--accent) var(--fill), var(--stage) var(--fill));
+  height: 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: linear-gradient(
+    90deg,
+    var(--accent-2),
+    var(--accent) var(--fill),
+    var(--stage) var(--fill)
+  );
 }
 .meter input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 0.9rem;
-  height: 2rem;
-  margin-top: -0.65rem;
-  background: var(--text);
-  border: 2px solid #050d0b;
-  border-radius: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: -0.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 20%, var(--accent) 60%, #b98a2e);
+  box-shadow: 0 0 14px 4px rgb(240 197 96 / 0.6);
 }
 .meter input[type="range"]::-moz-range-thumb {
-  width: 0.9rem;
-  height: 2rem;
-  background: var(--text);
-  border: 2px solid #050d0b;
-  border-radius: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 20%, var(--accent) 60%, #b98a2e);
+  box-shadow: 0 0 14px 4px rgb(240 197 96 / 0.6);
 }
 
 .edit-hint {
@@ -139,8 +141,8 @@
 .ballot {
   background: var(--paper);
   color: var(--paper-ink);
-  border: 3px solid #050d0b;
-  box-shadow: 8px 8px 0 #050d0b;
+  border: 3px solid #05040f;
+  box-shadow: 8px 8px 0 #05040f;
   padding: 0.9rem 0.9rem 0.7rem;
 }
 .ballot .mono-label {
@@ -229,21 +231,34 @@
   z-index: 1;
 }
 
-/* daub = rubber-stamp ring, multiplied so the paper shows through */
+/* Marked: a wax seal ring with a spark, stamped on with a flash. */
 .sq[data-marked="true"] {
   background: var(--paper-2);
 }
 .sq[data-marked="true"]::after {
-  content: "";
+  content: "✦";
   position: absolute;
-  inset: 12%;
-  border: 4px solid var(--daub);
+  inset: 10%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  color: var(--daub);
+  font-size: 1.1rem;
+  line-height: 0.6;
+  border: 3px double var(--daub);
   border-radius: 50%;
-  transform: rotate(-7deg);
   mix-blend-mode: multiply;
   opacity: 0.85;
   pointer-events: none;
   z-index: 2;
+  animation: cast 0.45s ease-out;
+}
+@keyframes cast {
+  from {
+    transform: scale(1.7) rotate(-90deg);
+    box-shadow: 0 0 24px 8px var(--accent);
+    opacity: 0;
+  }
 }
 .sq[data-hot="true"] {
   outline: 3px dashed var(--daub);
@@ -254,6 +269,7 @@
   color: var(--paper);
 }
 .sq[data-win="true"]::after {
+  color: var(--paper);
   border-color: var(--paper);
   mix-blend-mode: normal;
 }
@@ -300,7 +316,7 @@
 @media (max-width: 430px) {
   .ballot {
     padding: 0.6rem 0.5rem 0.5rem;
-    box-shadow: 5px 5px 0 #050d0b;
+    box-shadow: 5px 5px 0 #05040f;
   }
   .sq {
     padding: 0.15rem;
@@ -321,8 +337,9 @@
 .bingo-banner {
   background: var(--accent);
   color: var(--accent-ink);
-  border: 3px solid #050d0b;
-  box-shadow: var(--pop);
+  border: 1px solid #fff0c2;
+  border-radius: 14px;
+  box-shadow: var(--glow);
   padding: 1rem 1.1rem 1.1rem;
   margin-top: 1.5rem;
   display: grid;
@@ -330,10 +347,8 @@
   justify-items: start;
 }
 .bingo-title {
-  font: 900 clamp(3.5rem, 14vw, 6rem) / 0.85 var(--display);
-  text-transform: uppercase;
-  transform: rotate(-2deg);
-  transform-origin: left;
+  font: 900 clamp(2.8rem, 12vw, 5rem) / 1 var(--fancy);
+  text-shadow: 0 0 16px #fff;
 }
 .bingo-banner .btn {
   background: var(--accent-ink);
@@ -342,10 +357,10 @@
 
 .confetto {
   position: fixed;
-  width: 9px;
-  height: 9px;
+  z-index: 50;
   pointer-events: none;
-  z-index: 60;
+  line-height: 1;
+  text-shadow: 0 0 8px currentColor;
 }
 fieldset.grid {
   margin: 0;
@@ -360,4 +375,16 @@ fieldset.grid legend {
   display: inline-block;
   line-height: 0.75;
   vertical-align: baseline;
+}
+
+.meter-pct[data-shake="true"] {
+  color: #fff;
+  text-shadow:
+    0 0 8px var(--accent),
+    0 0 18px var(--accent-2);
+}
+.meter-pct[data-shake="true"]::after {
+  content: "✨";
+  font-size: 0.6em;
+  vertical-align: super;
 }

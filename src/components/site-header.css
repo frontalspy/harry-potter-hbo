@@ -16,8 +16,11 @@
   margin-right: 0.35rem;
 }
 .masthead h1 {
-  font-size: clamp(3rem, 11vw, 5.75rem);
-  line-height: 0.9;
+  font-family: var(--fancy);
+  text-transform: none;
+  text-shadow: var(--glow);
+  font-size: clamp(2.4rem, 8.5vw, 4.75rem);
+  line-height: 1.05;
   letter-spacing: -0.01em;
   margin: 0.6rem 0 0;
 }
