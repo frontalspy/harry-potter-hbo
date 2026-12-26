@@ -115,7 +115,7 @@ export function useBingoState(): BingoApi {
     },
     clearMarks: () =>
       patch({ marked: initialMarks(), bingoShownFor: 0, bingoDismissedFor: 0 }),
-    setMemeRatio: (memeRatio) => patch({ memeRatio }),
+    setMemeRatio: (memeRatio) => deal({ ...state, memeRatio }),
     setIncludeCustom: (includeCustom) => patch({ includeCustom }),
     saveSquare: (index, edit) =>
       patch({

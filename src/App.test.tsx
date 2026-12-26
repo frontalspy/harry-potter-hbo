@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { App } from "./App";
 import { ToastProvider } from "./components/Toast";
@@ -64,5 +64,15 @@ describe("App", () => {
     expect(house.compareDocumentPosition(card) & follows).toBeTruthy();
     expect(card.compareDocumentPosition(event) & follows).toBeTruthy();
     vi.unstubAllGlobals();
+  });
+
+  it("deals a new card when the meme slider moves", async () => {
+    setup();
+    const cell = screen
+      .getAllByRole("button", { pressed: false })
+      .find((b) => b.hasAttribute("data-cell")) as HTMLElement;
+    await userEvent.click(cell);
+    fireEvent.change(screen.getByRole("slider"), { target: { value: "100" } });
+    expect(cell).toHaveAttribute("data-marked", "false");
   });
 });

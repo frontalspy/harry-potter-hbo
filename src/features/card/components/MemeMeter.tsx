@@ -44,7 +44,9 @@ export function MemeMeter(): React.JSX.Element {
         <span>All predictions</span>
         <span>Full chaos</span>
       </div>
-      <p className="note-small">Applies to the next new card.</p>
+      <p className="note-small">
+        Moving the slider deals a new card and clears marks.
+      </p>
     </div>
   );
 }
