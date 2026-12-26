@@ -4,6 +4,8 @@ Unofficial fan bingo for season 1 of HBO's *Harry Potter* series
 (*The Philosopher's Stone*). Not affiliated with HBO, Warner Bros. or
 J.K. Rowling. Adapted from `gameawards-bingo`.
 
+Play it: <https://frontalspy.github.io/harry-potter-hbo>
+
 ## Decks
 
 Whole season, Premiere (episodes 1–2), Any Episode Night, Finale, and The
