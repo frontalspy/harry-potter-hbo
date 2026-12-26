@@ -8,13 +8,6 @@
 .masthead-title {
   flex: 1 1 22rem;
 }
-.lamp {
-  display: inline-block;
-  width: 0.6rem;
-  height: 0.6rem;
-  background: var(--accent);
-  margin-right: 0.35rem;
-}
 .masthead h1 {
   font-family: var(--fancy);
   text-transform: none;

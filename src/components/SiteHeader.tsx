@@ -9,10 +9,6 @@ export function SiteHeader({ children }: SiteHeaderProps): React.JSX.Element {
   return (
     <header className="masthead">
       <div className="masthead-title">
-        <p className="mono-label">
-          <span className="lamp" aria-hidden="true" /> Unofficial fan bingo for
-          HBO's Harry Potter
-        </p>
         <h1>
           Owl Post <span>Bingo</span>
         </h1>
